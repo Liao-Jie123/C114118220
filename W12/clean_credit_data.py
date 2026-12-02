@@ -82,6 +82,8 @@ def main():
         raise AssertionError("資料筆數無法對帳，請檢查重複列與隔離列。")
 
     # 3. AGE：保留原始值、缺失旗標與原因；以有效年齡中位數補值
+
+    # 3. AGE：保留原始值、缺失旗標與原因；以有效年齡中位數補值
     clean["AGE_original"] = clean["AGE"]
     age_raw = clean["AGE"].astype("string").str.strip()
     age_num = pd.to_numeric(age_raw, errors="coerce")
@@ -91,24 +93,43 @@ def main():
     age_reason.loc[age_raw.str.lower().eq("unknown")] = "illegible"
     age_reason.loc[age_raw.eq("")] = "blank"
 
+    # 小於18歲或大於100歲，都視為不符合年齡規格
     invalid_age = (
         age_num.notna()
         & ~age_num.between(18, 100)
         & age_raw.ne("-1")
     )
     age_reason.loc[invalid_age] = "out_of_range"
-    other_invalid = age_num.isna() & ~age_raw.isin(["-1", "unknown", ""])
+
+    other_invalid = (
+        age_num.isna()
+        & ~age_raw.isin(["-1", "unknown", ""])
+    )
     age_reason.loc[other_invalid] = "invalid_numeric"
 
+    # 所有需要處理的年齡都標記為缺失
     age_missing = age_reason.ne("none")
-    valid_ages = age_num.loc[~age_missing]
+
+    # 關鍵修正：先把不符合規格的年齡轉成真正的 NaN
+    age_clean = age_num.mask(age_missing)
+
+    # 只使用18至100歲的有效年齡計算中位數
+    valid_ages = age_clean.dropna()
     if valid_ages.empty:
         raise ValueError("AGE 沒有可用的有效年齡，無法計算中位數。")
+
     age_median = float(valid_ages.median())
 
     clean["AGE_missing"] = age_missing.astype(int)
     clean["AGE_missing_reason"] = age_reason
-    clean["AGE"] = age_num.fillna(age_median).round().astype("Int64")
+
+    # 使用有效年齡中位數補齊缺失與不符合規格的年齡
+    clean["AGE"] = (
+        age_clean.fillna(age_median)
+        .round()
+        .astype("Int64")
+    )
+
 
     # 4. MARITAL_STATUS：允許值只保留 single/married/divorced。
     # ?? 與 NULL 代表拒答，法律上不可用於信用決策，因此正式欄位設為缺值；
