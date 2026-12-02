@@ -1,191 +1,191 @@
-﻿ID,AGE,MARITAL_STATUS,PAY_0,BILL_AMT1,default,signup_at,AGE_original,AGE_missing,AGE_missing_reason,MARITAL_STATUS_original,PAY_0_original,BILL_AMT1_original,BILL_AMT1_missing_reason,signup_at_original,signup_at_missing_reason
-1000,61,single,late,18024.0,0,2024-01-01T16:00:00Z,61,0,none,single,late,18024,none,01/02/2024,none
-1001,27,refused,1,2082.0,0,2024-01-01T16:00:00Z,27,0,none,NULL,1,2082,none,01/02/2024,none
-1002,35,refused,-1,,0,2024-01-01T16:00:00Z,35,0,none,NULL,-1,,not_issued,01/02/2024,none
-1003,40,single,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,-1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1004,40,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1005,40,single,late,,1,,unknown,1,illegible,single,late,,not_issued,not-a-date,invalid_corrupted
-1006,40,refused,0,37837.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,0,37837,none,2024-01-02T10:00:00Z,none
-1007,40,divorced,-2,15256.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-2,15256,none,2024/01/02 18:00+08:00,none
-1008,40,married,0,23283.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,0,23283,none,2024-01-02T10:00:00Z,none
-1009,40,refused,late,16043.0,1,,-1,1,legacy_default,NULL,late,16043,none,not-a-date,invalid_corrupted
-1010,40,divorced,-2,15010.0,0,,-1,1,legacy_default,divorced,-2,15010,none,not-a-date,invalid_corrupted
-1011,38,married,2,,0,,38,0,none,married,2,n/a,sync_failed,not-a-date,invalid_corrupted
-1012,40,married,0,9150.0,0,,,1,blank,married,0,9150,none,not-a-date,invalid_corrupted
-1013,40,divorced,-1,,0,2024-01-02T10:00:00Z,,1,blank,divorced,-1,,not_issued,2024-01-02T10:00:00Z,none
-1014,24,married,late,,1,2024-01-02T10:00:00Z,24,0,none,married,late,,not_issued,2024-01-02T10:00:00Z,none
-1015,40,refused,1,,1,2024-01-02T10:00:00Z,,1,blank,NULL,1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1016,40,divorced,-2,,0,,unknown,1,illegible,divorced,-2,n/a,sync_failed,not-a-date,invalid_corrupted
-1018,40,married,2,34757.0,1,,unknown,1,illegible,married,2,34757,none,not-a-date,invalid_corrupted
-1019,22,divorced,0,15692.0,1,2024-01-02T10:00:00Z,22,0,none,divorced,0,15692,none,2024-01-02T10:00:00Z,none
-1020,40,single,2,8241.0,0,2024-01-01T16:00:00Z,,1,blank,single,2,8241,none,01/02/2024,none
-1021,40,married,2,,1,2024-01-02T10:00:00Z,,1,blank,married,2,,not_issued,2024/01/02 18:00+08:00,none
-1022,40,refused,2,29588.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,??,2,29588,none,01/02/2024,none
-1023,40,single,2,36301.0,1,2024-01-02T10:00:00Z,unknown,1,illegible,single,2,36301,none,2024-01-02T10:00:00Z,none
-1024,25,married,-2,,1,2024-01-01T16:00:00Z,25,0,none,married,-2,n/a,sync_failed,01/02/2024,none
-1025,40,married,2,,1,2024-01-01T16:00:00Z,,1,blank,married,2,,not_issued,01/02/2024,none
-1026,40,married,-2,,0,2024-01-02T10:00:00Z,,1,blank,married,-2,,not_issued,2024/01/02 18:00+08:00,none
-1027,40,refused,late,,1,2024-01-02T10:00:00Z,,1,blank,??,late,,not_issued,2024-01-02T10:00:00Z,none
-1028,40,single,-1,12556.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,-1,12556,none,01/02/2024,none
-1029,40,divorced,1,16371.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,1,16371,none,2024-01-02T10:00:00Z,none
-1030,24,single,-1,,1,,24,0,none,single,-1,n/a,sync_failed,not-a-date,invalid_corrupted
-1031,40,single,-1,24836.0,0,2024-01-02T10:00:00Z,,1,blank,single,-1,24836,none,2024/01/02 18:00+08:00,none
-1032,40,refused,late,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,late,,not_issued,01/02/2024,none
-1033,40,married,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,-2,,not_issued,2024/01/02 18:00+08:00,none
-1035,53,married,-2,38996.0,0,,53,0,none,married,-2,38996,none,not-a-date,invalid_corrupted
-1036,40,refused,2,,0,,-1,1,legacy_default,NULL,2,,not_issued,not-a-date,invalid_corrupted
-1037,40,divorced,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,-1,,not_issued,01/02/2024,none
-1038,40,married,late,,0,2024-01-02T10:00:00Z,,1,blank,married,late,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1039,25,refused,2,36896.0,0,2024-01-01T16:00:00Z,25,0,none,??,2,36896,none,01/02/2024,none
-1040,40,married,0,4508.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,0,4508,none,2024/01/02 18:00+08:00,none
-1041,40,refused,late,,1,2024-01-02T10:00:00Z,,1,blank,NULL,late,,not_issued,2024/01/02 18:00+08:00,none
-1042,63,married,0,7564.0,0,2024-01-02T10:00:00Z,63,0,none,married,0,7564,none,2024/01/02 18:00+08:00,none
-1043,40,divorced,-1,,0,,-1,1,legacy_default,divorced,-1,,not_issued,not-a-date,invalid_corrupted
-1044,37,single,late,,0,2024-01-02T10:00:00Z,37,0,none,single,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1045,40,divorced,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1046,28,married,2,,1,,28,0,none,married,2,n/a,sync_failed,not-a-date,invalid_corrupted
-1047,29,divorced,0,,0,2024-01-01T16:00:00Z,29,0,none,divorced,0,n/a,sync_failed,01/02/2024,none
-1048,63,divorced,2,,0,2024-01-01T16:00:00Z,63,0,none,divorced,2,,not_issued,01/02/2024,none
-1049,40,refused,-2,,0,,-1,1,legacy_default,??,-2,,not_issued,not-a-date,invalid_corrupted
-1050,40,divorced,-1,45958.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-1,45958,none,2024-01-02T10:00:00Z,none
-1052,40,refused,0,18258.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,0,18258,none,2024/01/02 18:00+08:00,none
-1053,40,refused,0,1808.0,0,2024-01-01T16:00:00Z,,1,blank,NULL,0,1808,none,01/02/2024,none
-1054,40,single,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,-2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1055,48,refused,2,,0,,48,0,none,??,2,n/a,sync_failed,not-a-date,invalid_corrupted
-1056,40,divorced,1,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,1,,not_issued,2024/01/02 18:00+08:00,none
-1057,63,divorced,2,,0,2024-01-02T10:00:00Z,63,0,none,divorced,2,,not_issued,2024/01/02 18:00+08:00,none
-1058,40,refused,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,-1,n/a,sync_failed,01/02/2024,none
-1059,40,refused,2,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,2,n/a,sync_failed,01/02/2024,none
-1060,40,refused,1,,0,,unknown,1,illegible,??,1,,not_issued,not-a-date,invalid_corrupted
-1061,31,divorced,2,,0,2024-01-02T10:00:00Z,31,0,none,divorced,2,,not_issued,2024-01-02T10:00:00Z,none
-1062,40,married,-1,9656.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,married,-1,9656,none,01/02/2024,none
-1063,51,refused,1,,1,,51,0,none,??,1,,not_issued,not-a-date,invalid_corrupted
-1064,40,married,-1,,0,2024-01-02T10:00:00Z,,1,blank,married,-1,,not_issued,2024-01-02T10:00:00Z,none
-1065,40,married,late,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,married,late,n/a,sync_failed,01/02/2024,none
-1066,40,married,1,,1,,,1,blank,married,1,,not_issued,not-a-date,invalid_corrupted
-1067,40,refused,1,,0,,,1,blank,NULL,1,,not_issued,not-a-date,invalid_corrupted
-1069,49,divorced,-1,,0,2024-01-02T10:00:00Z,49,0,none,divorced,-1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1070,40,married,1,45478.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,1,45478,none,2024-01-02T10:00:00Z,none
-1071,40,divorced,2,,0,2024-01-01T16:00:00Z,,1,blank,divorced,2,n/a,sync_failed,01/02/2024,none
-1072,40,refused,late,,1,,,1,blank,NULL,late,,not_issued,not-a-date,invalid_corrupted
-1073,40,divorced,1,,1,,unknown,1,illegible,divorced,1,,not_issued,not-a-date,invalid_corrupted
-1074,40,refused,1,,1,,unknown,1,illegible,??,1,n/a,sync_failed,not-a-date,invalid_corrupted
-1075,40,married,2,35004.0,0,2024-01-02T10:00:00Z,,1,blank,married,2,35004,none,2024-01-02T10:00:00Z,none
-1076,40,married,1,11909.0,0,,,1,blank,married,1,11909,none,not-a-date,invalid_corrupted
-1077,40,refused,0,,1,,-1,1,legacy_default,??,0,n/a,sync_failed,not-a-date,invalid_corrupted
-1078,37,refused,-2,,0,2024-01-02T10:00:00Z,37,0,none,??,-2,,not_issued,2024/01/02 18:00+08:00,none
-1079,35,single,-2,16205.0,0,2024-01-01T16:00:00Z,35,0,none,single,-2,16205,none,01/02/2024,none
-1080,40,refused,late,,1,,-1,1,legacy_default,??,late,,not_issued,not-a-date,invalid_corrupted
-1081,40,divorced,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,-1,,not_issued,01/02/2024,none
-1082,40,refused,-2,,0,,40,0,none,NULL,-2,,not_issued,not-a-date,invalid_corrupted
-1083,33,refused,late,41106.0,1,2024-01-02T10:00:00Z,33,0,none,NULL,late,41106,none,2024/01/02 18:00+08:00,none
-1084,64,refused,-2,,0,2024-01-02T10:00:00Z,64,0,none,NULL,-2,,not_issued,2024/01/02 18:00+08:00,none
-1086,40,married,1,,0,,,1,blank,married,1,,not_issued,not-a-date,invalid_corrupted
-1087,40,refused,0,21122.0,1,2024-01-02T10:00:00Z,,1,blank,NULL,0,21122,none,2024/01/02 18:00+08:00,none
-1088,40,refused,2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,2,,not_issued,2024/01/02 18:00+08:00,none
-1089,40,divorced,-1,31952.0,0,2024-01-02T10:00:00Z,,1,blank,divorced,-1,31952,none,2024/01/02 18:00+08:00,none
-1090,40,refused,late,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,late,,not_issued,01/02/2024,none
-1091,40,refused,1,36384.0,0,,-1,1,legacy_default,??,1,36384,none,not-a-date,invalid_corrupted
-1092,49,single,0,,0,2024-01-02T10:00:00Z,49,0,none,single,0,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1093,40,refused,2,,1,2024-01-02T10:00:00Z,unknown,1,illegible,??,2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1094,40,divorced,0,16475.0,1,2024-01-01T16:00:00Z,,1,blank,divorced,0,16475,none,01/02/2024,none
-1095,41,refused,late,12133.0,0,,41,0,none,NULL,late,12133,none,not-a-date,invalid_corrupted
-1096,40,single,-1,19414.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,-1,19414,none,01/02/2024,none
-1097,40,refused,-1,17977.0,0,2024-01-02T10:00:00Z,40,0,none,NULL,-1,17977,none,2024/01/02 18:00+08:00,none
-1098,40,refused,-2,,0,,-1,1,legacy_default,??,-2,,not_issued,not-a-date,invalid_corrupted
-1099,40,divorced,-1,,0,2024-01-02T10:00:00Z,,1,blank,divorced,-1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1100,40,refused,-2,,0,2024-01-01T16:00:00Z,,1,blank,??,-2,,not_issued,01/02/2024,none
-1101,40,single,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,-1,,not_issued,01/02/2024,none
-1103,57,refused,late,6503.0,0,2024-01-02T10:00:00Z,57,0,none,NULL,late,6503,none,2024/01/02 18:00+08:00,none
-1104,63,married,-1,,0,2024-01-01T16:00:00Z,63,0,none,married,-1,,not_issued,01/02/2024,none
-1105,40,refused,late,,1,2024-01-02T10:00:00Z,,1,blank,??,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1106,40,divorced,late,29755.0,1,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,late,29755,none,2024/01/02 18:00+08:00,none
-1107,40,refused,-2,35688.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,-2,35688,none,2024/01/02 18:00+08:00,none
-1108,30,single,-1,,0,,30,0,none,single,-1,,not_issued,not-a-date,invalid_corrupted
-1109,40,divorced,late,,0,,,1,blank,divorced,late,n/a,sync_failed,not-a-date,invalid_corrupted
-1110,26,refused,late,,0,2024-01-02T10:00:00Z,26,0,none,??,late,,not_issued,2024-01-02T10:00:00Z,none
-1111,40,refused,2,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,2,,not_issued,2024-01-02T10:00:00Z,none
-1112,40,refused,late,,0,,,1,blank,NULL,late,n/a,sync_failed,not-a-date,invalid_corrupted
-1113,40,single,1,,0,2024-01-02T10:00:00Z,,1,blank,single,1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1114,63,married,0,,0,2024-01-02T10:00:00Z,63,0,none,married,0,,not_issued,2024/01/02 18:00+08:00,none
-1115,40,refused,-2,29807.0,0,2024-01-02T10:00:00Z,,1,blank,NULL,-2,29807,none,2024/01/02 18:00+08:00,none
-1116,41,refused,2,,0,,41,0,none,??,2,,not_issued,not-a-date,invalid_corrupted
-1117,40,refused,0,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,0,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1118,40,refused,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,-1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1120,35,refused,-2,42448.0,0,2024-01-02T10:00:00Z,35,0,none,??,-2,42448,none,2024/01/02 18:00+08:00,none
-1121,40,refused,1,30947.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,1,30947,none,01/02/2024,none
-1122,40,refused,2,48909.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,2,48909,none,2024/01/02 18:00+08:00,none
-1123,40,refused,0,,1,,unknown,1,illegible,NULL,0,n/a,sync_failed,not-a-date,invalid_corrupted
-1124,40,refused,1,,1,,,1,blank,NULL,1,n/a,sync_failed,not-a-date,invalid_corrupted
-1125,40,married,2,25098.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,married,2,25098,none,2024-01-02T10:00:00Z,none
-1126,40,refused,1,,0,,,1,blank,??,1,,not_issued,not-a-date,invalid_corrupted
-1127,40,refused,2,21757.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,2,21757,none,2024-01-02T10:00:00Z,none
-1128,40,single,late,,1,2024-01-02T10:00:00Z,,1,blank,single,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1129,40,divorced,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1130,40,divorced,late,,0,2024-01-02T10:00:00Z,,1,blank,divorced,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1131,40,married,late,,1,2024-01-02T10:00:00Z,unknown,1,illegible,married,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1132,40,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1133,40,refused,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,-1,,not_issued,01/02/2024,none
-1134,40,single,2,,0,,-1,1,legacy_default,single,2,,not_issued,not-a-date,invalid_corrupted
-1135,40,married,1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1137,40,refused,0,,0,,unknown,1,illegible,NULL,0,n/a,sync_failed,not-a-date,invalid_corrupted
-1138,40,refused,1,6989.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,1,6989,none,2024/01/02 18:00+08:00,none
-1139,40,divorced,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,-2,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1140,57,refused,late,,0,2024-01-02T10:00:00Z,57,0,none,NULL,late,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1141,40,refused,0,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,0,,not_issued,2024-01-02T10:00:00Z,none
-1142,61,divorced,1,,0,2024-01-01T16:00:00Z,61,0,none,divorced,1,,not_issued,01/02/2024,none
-1143,40,divorced,late,27230.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,late,27230,none,01/02/2024,none
-1144,40,refused,2,17860.0,0,,unknown,1,illegible,NULL,2,17860,none,not-a-date,invalid_corrupted
-1145,40,single,1,4934.0,0,,unknown,1,illegible,single,1,4934,none,not-a-date,invalid_corrupted
-1146,40,single,1,,0,,unknown,1,illegible,single,1,n/a,sync_failed,not-a-date,invalid_corrupted
-1147,40,refused,1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,1,n/a,sync_failed,01/02/2024,none
-1148,51,refused,2,,0,2024-01-02T10:00:00Z,51,0,none,NULL,2,,not_issued,2024-01-02T10:00:00Z,none
-1149,40,divorced,late,26758.0,1,2024-01-02T10:00:00Z,,1,blank,divorced,late,26758,none,2024-01-02T10:00:00Z,none
-1150,40,refused,-2,6369.0,0,,unknown,1,illegible,??,-2,6369,none,not-a-date,invalid_corrupted
-1151,40,refused,1,,0,,unknown,1,illegible,NULL,1,,not_issued,not-a-date,invalid_corrupted
-1152,62,refused,2,,0,2024-01-02T10:00:00Z,62,0,none,??,2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1154,40,divorced,-1,,0,2024-01-01T16:00:00Z,,1,blank,divorced,-1,n/a,sync_failed,01/02/2024,none
-1155,62,single,0,15962.0,0,2024-01-02T10:00:00Z,62,0,none,single,0,15962,none,2024-01-02T10:00:00Z,none
-1156,40,refused,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,-1,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1157,40,married,2,16426.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,2,16426,none,2024-01-02T10:00:00Z,none
-1158,29,divorced,-1,,0,2024-01-01T16:00:00Z,29,0,none,divorced,-1,n/a,sync_failed,01/02/2024,none
-1159,37,married,late,,1,2024-01-02T10:00:00Z,37,0,none,married,late,,not_issued,2024-01-02T10:00:00Z,none
-1160,40,divorced,2,38906.0,1,2024-01-01T16:00:00Z,,1,blank,divorced,2,38906,none,01/02/2024,none
-1161,60,refused,0,,0,2024-01-02T10:00:00Z,60,0,none,NULL,0,,not_issued,2024-01-02T10:00:00Z,none
-1162,40,refused,late,,0,2024-01-02T10:00:00Z,,1,blank,??,late,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1163,40,refused,-1,4304.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,-1,4304,none,2024/01/02 18:00+08:00,none
-1164,40,refused,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,2,n/a,sync_failed,2024-01-02T10:00:00Z,none
-1165,40,refused,1,,0,,-1,1,legacy_default,??,1,n/a,sync_failed,not-a-date,invalid_corrupted
-1166,40,single,0,,0,2024-01-02T10:00:00Z,,1,blank,single,0,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1167,40,single,-2,5594.0,0,2024-01-02T10:00:00Z,,1,blank,single,-2,5594,none,2024-01-02T10:00:00Z,none
-1168,40,refused,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,-2,,not_issued,2024-01-02T10:00:00Z,none
-1169,40,refused,late,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,late,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1171,40,single,0,37624.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,0,37624,none,2024-01-02T10:00:00Z,none
-1172,40,single,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,-1,,not_issued,2024/01/02 18:00+08:00,none
-1173,43,married,-1,,0,2024-01-02T10:00:00Z,43,0,none,married,-1,,not_issued,2024-01-02T10:00:00Z,none
-1174,30,single,late,34765.0,0,,30,0,none,single,late,34765,none,not-a-date,invalid_corrupted
-1175,40,married,0,,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,0,,not_issued,2024-01-02T10:00:00Z,none
-1176,40,married,2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,2,,not_issued,2024/01/02 18:00+08:00,none
-1177,40,refused,2,,1,2024-01-01T16:00:00Z,,1,blank,??,2,n/a,sync_failed,01/02/2024,none
-1178,53,divorced,1,,0,2024-01-02T10:00:00Z,53,0,none,divorced,1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1179,40,refused,2,3590.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,??,2,3590,none,2024/01/02 18:00+08:00,none
-1180,40,divorced,0,21503.0,0,,-1,1,legacy_default,divorced,0,21503,none,not-a-date,invalid_corrupted
-1181,40,married,1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,1,,not_issued,2024/01/02 18:00+08:00,none
-1182,40,single,1,,1,2024-01-02T10:00:00Z,,1,blank,single,1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1183,40,refused,1,,0,2024-01-02T10:00:00Z,,1,blank,NULL,1,,not_issued,2024/01/02 18:00+08:00,none
-1184,40,single,0,,0,2024-01-02T10:00:00Z,,1,blank,single,0,,not_issued,2024/01/02 18:00+08:00,none
-1185,40,single,-1,,0,2024-01-02T10:00:00Z,,1,blank,single,-1,,not_issued,2024-01-02T10:00:00Z,none
-1186,40,divorced,-1,21827.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,-1,21827,none,2024-01-02T10:00:00Z,none
-1187,40,divorced,0,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,divorced,0,,not_issued,01/02/2024,none
-1188,40,divorced,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-1,,not_issued,2024-01-02T10:00:00Z,none
-1189,40,refused,2,,0,2024-01-02T10:00:00Z,,1,blank,??,2,,not_issued,2024/01/02 18:00+08:00,none
-1190,40,married,1,,1,2024-01-02T10:00:00Z,unknown,1,illegible,married,1,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1191,38,divorced,2,,1,,38,0,none,divorced,2,n/a,sync_failed,not-a-date,invalid_corrupted
-1192,23,divorced,0,,0,,23,0,none,divorced,0,,not_issued,not-a-date,invalid_corrupted
-1193,50,refused,2,42718.0,0,,50,0,none,??,2,42718,none,not-a-date,invalid_corrupted
-1194,40,single,1,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,single,1,n/a,sync_failed,01/02/2024,none
-1195,40,refused,1,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,??,1,,not_issued,2024/01/02 18:00+08:00,none
-1196,40,refused,1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,1,,not_issued,2024/01/02 18:00+08:00,none
-1197,40,single,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,2,n/a,sync_failed,2024/01/02 18:00+08:00,none
-1198,40,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,-2,,not_issued,2024/01/02 18:00+08:00,none
-1199,40,married,2,46454.0,0,,,1,blank,married,2,46454,none,not-a-date,invalid_corrupted
+﻿ID,AGE,MARITAL_STATUS,PAY_0,BILL_AMT1,default,signup_at,AGE_original,AGE_missing,AGE_missing_reason,MARITAL_STATUS_original,MARITAL_STATUS_missing_reason,PAY_0_original,PAY_0_missing_reason,BILL_AMT1_original,BILL_AMT1_missing_reason,signup_at_original,signup_at_missing_reason
+1000,61,single,,18024.0,0,2024-01-01T16:00:00Z,61,0,none,single,none,late,legacy_overdue_unknown_month,18024,none,01/02/2024,none
+1001,27,,1,2082.0,0,2024-01-01T16:00:00Z,27,0,none,NULL,refused,1,none,2082,none,01/02/2024,none
+1002,35,,-1,,0,2024-01-01T16:00:00Z,35,0,none,NULL,refused,-1,none,,not_issued,01/02/2024,none
+1003,40,single,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,-1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1004,-1,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1005,40,single,,,1,,unknown,1,illegible,single,none,late,legacy_overdue_unknown_month,,not_issued,not-a-date,invalid_corrupted
+1006,40,,0,37837.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,refused,0,none,37837,none,2024-01-02T10:00:00Z,none
+1007,-1,divorced,-2,15256.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-2,none,15256,none,2024/01/02 18:00+08:00,none
+1008,40,married,0,23283.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,0,none,23283,none,2024-01-02T10:00:00Z,none
+1009,-1,,,16043.0,1,,-1,1,legacy_default,NULL,refused,late,legacy_overdue_unknown_month,16043,none,not-a-date,invalid_corrupted
+1010,-1,divorced,-2,15010.0,0,,-1,1,legacy_default,divorced,none,-2,none,15010,none,not-a-date,invalid_corrupted
+1011,38,married,2,,0,,38,0,none,married,none,2,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1012,40,married,0,9150.0,0,,,1,blank,married,none,0,none,9150,none,not-a-date,invalid_corrupted
+1013,40,divorced,-1,,0,2024-01-02T10:00:00Z,,1,blank,divorced,none,-1,none,,not_issued,2024-01-02T10:00:00Z,none
+1014,24,married,,,1,2024-01-02T10:00:00Z,24,0,none,married,none,late,legacy_overdue_unknown_month,,not_issued,2024-01-02T10:00:00Z,none
+1015,40,,1,,1,2024-01-02T10:00:00Z,,1,blank,NULL,refused,1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1016,40,divorced,-2,,0,,unknown,1,illegible,divorced,none,-2,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1018,40,married,2,34757.0,1,,unknown,1,illegible,married,none,2,none,34757,none,not-a-date,invalid_corrupted
+1019,22,divorced,0,15692.0,1,2024-01-02T10:00:00Z,22,0,none,divorced,none,0,none,15692,none,2024-01-02T10:00:00Z,none
+1020,40,single,2,8241.0,0,2024-01-01T16:00:00Z,,1,blank,single,none,2,none,8241,none,01/02/2024,none
+1021,40,married,2,,1,2024-01-02T10:00:00Z,,1,blank,married,none,2,none,,not_issued,2024/01/02 18:00+08:00,none
+1022,40,,2,29588.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,??,refused,2,none,29588,none,01/02/2024,none
+1023,40,single,2,36301.0,1,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,2,none,36301,none,2024-01-02T10:00:00Z,none
+1024,25,married,-2,,1,2024-01-01T16:00:00Z,25,0,none,married,none,-2,none,n/a,sync_failed,01/02/2024,none
+1025,40,married,2,,1,2024-01-01T16:00:00Z,,1,blank,married,none,2,none,,not_issued,01/02/2024,none
+1026,40,married,-2,,0,2024-01-02T10:00:00Z,,1,blank,married,none,-2,none,,not_issued,2024/01/02 18:00+08:00,none
+1027,40,,,,1,2024-01-02T10:00:00Z,,1,blank,??,refused,late,legacy_overdue_unknown_month,,not_issued,2024-01-02T10:00:00Z,none
+1028,40,single,-1,12556.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,none,-1,none,12556,none,01/02/2024,none
+1029,-1,divorced,1,16371.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,1,none,16371,none,2024-01-02T10:00:00Z,none
+1030,24,single,-1,,1,,24,0,none,single,none,-1,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1031,40,single,-1,24836.0,0,2024-01-02T10:00:00Z,,1,blank,single,none,-1,none,24836,none,2024/01/02 18:00+08:00,none
+1032,40,,,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,refused,late,legacy_overdue_unknown_month,,not_issued,01/02/2024,none
+1033,40,married,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,-2,none,,not_issued,2024/01/02 18:00+08:00,none
+1035,53,married,-2,38996.0,0,,53,0,none,married,none,-2,none,38996,none,not-a-date,invalid_corrupted
+1036,-1,,2,,0,,-1,1,legacy_default,NULL,refused,2,none,,not_issued,not-a-date,invalid_corrupted
+1037,40,divorced,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,none,-1,none,,not_issued,01/02/2024,none
+1038,40,married,,,0,2024-01-02T10:00:00Z,,1,blank,married,none,late,legacy_overdue_unknown_month,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1039,25,,2,36896.0,0,2024-01-01T16:00:00Z,25,0,none,??,refused,2,none,36896,none,01/02/2024,none
+1040,40,married,0,4508.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,0,none,4508,none,2024/01/02 18:00+08:00,none
+1041,40,,,,1,2024-01-02T10:00:00Z,,1,blank,NULL,refused,late,legacy_overdue_unknown_month,,not_issued,2024/01/02 18:00+08:00,none
+1042,63,married,0,7564.0,0,2024-01-02T10:00:00Z,63,0,none,married,none,0,none,7564,none,2024/01/02 18:00+08:00,none
+1043,-1,divorced,-1,,0,,-1,1,legacy_default,divorced,none,-1,none,,not_issued,not-a-date,invalid_corrupted
+1044,37,single,,,0,2024-01-02T10:00:00Z,37,0,none,single,none,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1045,-1,divorced,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1046,28,married,2,,1,,28,0,none,married,none,2,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1047,29,divorced,0,,0,2024-01-01T16:00:00Z,29,0,none,divorced,none,0,none,n/a,sync_failed,01/02/2024,none
+1048,63,divorced,2,,0,2024-01-01T16:00:00Z,63,0,none,divorced,none,2,none,,not_issued,01/02/2024,none
+1049,-1,,-2,,0,,-1,1,legacy_default,??,refused,-2,none,,not_issued,not-a-date,invalid_corrupted
+1050,-1,divorced,-1,45958.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-1,none,45958,none,2024-01-02T10:00:00Z,none
+1052,-1,,0,18258.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,0,none,18258,none,2024/01/02 18:00+08:00,none
+1053,40,,0,1808.0,0,2024-01-01T16:00:00Z,,1,blank,NULL,refused,0,none,1808,none,01/02/2024,none
+1054,40,single,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,-2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1055,48,,2,,0,,48,0,none,??,refused,2,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1056,-1,divorced,1,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,1,none,,not_issued,2024/01/02 18:00+08:00,none
+1057,63,divorced,2,,0,2024-01-02T10:00:00Z,63,0,none,divorced,none,2,none,,not_issued,2024/01/02 18:00+08:00,none
+1058,40,,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,refused,-1,none,n/a,sync_failed,01/02/2024,none
+1059,40,,2,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,refused,2,none,n/a,sync_failed,01/02/2024,none
+1060,40,,1,,0,,unknown,1,illegible,??,refused,1,none,,not_issued,not-a-date,invalid_corrupted
+1061,31,divorced,2,,0,2024-01-02T10:00:00Z,31,0,none,divorced,none,2,none,,not_issued,2024-01-02T10:00:00Z,none
+1062,40,married,-1,9656.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,married,none,-1,none,9656,none,01/02/2024,none
+1063,51,,1,,1,,51,0,none,??,refused,1,none,,not_issued,not-a-date,invalid_corrupted
+1064,40,married,-1,,0,2024-01-02T10:00:00Z,,1,blank,married,none,-1,none,,not_issued,2024-01-02T10:00:00Z,none
+1065,-1,married,,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,married,none,late,legacy_overdue_unknown_month,n/a,sync_failed,01/02/2024,none
+1066,40,married,1,,1,,,1,blank,married,none,1,none,,not_issued,not-a-date,invalid_corrupted
+1067,40,,1,,0,,,1,blank,NULL,refused,1,none,,not_issued,not-a-date,invalid_corrupted
+1069,49,divorced,-1,,0,2024-01-02T10:00:00Z,49,0,none,divorced,none,-1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1070,-1,married,1,45478.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,1,none,45478,none,2024-01-02T10:00:00Z,none
+1071,40,divorced,2,,0,2024-01-01T16:00:00Z,,1,blank,divorced,none,2,none,n/a,sync_failed,01/02/2024,none
+1072,40,,,,1,,,1,blank,NULL,refused,late,legacy_overdue_unknown_month,,not_issued,not-a-date,invalid_corrupted
+1073,40,divorced,1,,1,,unknown,1,illegible,divorced,none,1,none,,not_issued,not-a-date,invalid_corrupted
+1074,40,,1,,1,,unknown,1,illegible,??,refused,1,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1075,40,married,2,35004.0,0,2024-01-02T10:00:00Z,,1,blank,married,none,2,none,35004,none,2024-01-02T10:00:00Z,none
+1076,40,married,1,11909.0,0,,,1,blank,married,none,1,none,11909,none,not-a-date,invalid_corrupted
+1077,-1,,0,,1,,-1,1,legacy_default,??,refused,0,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1078,37,,-2,,0,2024-01-02T10:00:00Z,37,0,none,??,refused,-2,none,,not_issued,2024/01/02 18:00+08:00,none
+1079,35,single,-2,16205.0,0,2024-01-01T16:00:00Z,35,0,none,single,none,-2,none,16205,none,01/02/2024,none
+1080,-1,,,,1,,-1,1,legacy_default,??,refused,late,legacy_overdue_unknown_month,,not_issued,not-a-date,invalid_corrupted
+1081,40,divorced,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,none,-1,none,,not_issued,01/02/2024,none
+1082,40,,-2,,0,,40,0,none,NULL,refused,-2,none,,not_issued,not-a-date,invalid_corrupted
+1083,33,,,41106.0,1,2024-01-02T10:00:00Z,33,0,none,NULL,refused,late,legacy_overdue_unknown_month,41106,none,2024/01/02 18:00+08:00,none
+1084,64,,-2,,0,2024-01-02T10:00:00Z,64,0,none,NULL,refused,-2,none,,not_issued,2024/01/02 18:00+08:00,none
+1086,40,married,1,,0,,,1,blank,married,none,1,none,,not_issued,not-a-date,invalid_corrupted
+1087,40,,0,21122.0,1,2024-01-02T10:00:00Z,,1,blank,NULL,refused,0,none,21122,none,2024/01/02 18:00+08:00,none
+1088,-1,,2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,2,none,,not_issued,2024/01/02 18:00+08:00,none
+1089,40,divorced,-1,31952.0,0,2024-01-02T10:00:00Z,,1,blank,divorced,none,-1,none,31952,none,2024/01/02 18:00+08:00,none
+1090,40,,,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,refused,late,legacy_overdue_unknown_month,,not_issued,01/02/2024,none
+1091,-1,,1,36384.0,0,,-1,1,legacy_default,??,refused,1,none,36384,none,not-a-date,invalid_corrupted
+1092,49,single,0,,0,2024-01-02T10:00:00Z,49,0,none,single,none,0,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1093,40,,2,,1,2024-01-02T10:00:00Z,unknown,1,illegible,??,refused,2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1094,40,divorced,0,16475.0,1,2024-01-01T16:00:00Z,,1,blank,divorced,none,0,none,16475,none,01/02/2024,none
+1095,41,,,12133.0,0,,41,0,none,NULL,refused,late,legacy_overdue_unknown_month,12133,none,not-a-date,invalid_corrupted
+1096,40,single,-1,19414.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,none,-1,none,19414,none,01/02/2024,none
+1097,40,,-1,17977.0,0,2024-01-02T10:00:00Z,40,0,none,NULL,refused,-1,none,17977,none,2024/01/02 18:00+08:00,none
+1098,-1,,-2,,0,,-1,1,legacy_default,??,refused,-2,none,,not_issued,not-a-date,invalid_corrupted
+1099,40,divorced,-1,,0,2024-01-02T10:00:00Z,,1,blank,divorced,none,-1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1100,40,,-2,,0,2024-01-01T16:00:00Z,,1,blank,??,refused,-2,none,,not_issued,01/02/2024,none
+1101,40,single,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,single,none,-1,none,,not_issued,01/02/2024,none
+1103,57,,,6503.0,0,2024-01-02T10:00:00Z,57,0,none,NULL,refused,late,legacy_overdue_unknown_month,6503,none,2024/01/02 18:00+08:00,none
+1104,63,married,-1,,0,2024-01-01T16:00:00Z,63,0,none,married,none,-1,none,,not_issued,01/02/2024,none
+1105,40,,,,1,2024-01-02T10:00:00Z,,1,blank,??,refused,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1106,40,divorced,,29755.0,1,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,none,late,legacy_overdue_unknown_month,29755,none,2024/01/02 18:00+08:00,none
+1107,-1,,-2,35688.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,-2,none,35688,none,2024/01/02 18:00+08:00,none
+1108,30,single,-1,,0,,30,0,none,single,none,-1,none,,not_issued,not-a-date,invalid_corrupted
+1109,40,divorced,,,0,,,1,blank,divorced,none,late,legacy_overdue_unknown_month,n/a,sync_failed,not-a-date,invalid_corrupted
+1110,26,,,,0,2024-01-02T10:00:00Z,26,0,none,??,refused,late,legacy_overdue_unknown_month,,not_issued,2024-01-02T10:00:00Z,none
+1111,-1,,2,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,2,none,,not_issued,2024-01-02T10:00:00Z,none
+1112,40,,,,0,,,1,blank,NULL,refused,late,legacy_overdue_unknown_month,n/a,sync_failed,not-a-date,invalid_corrupted
+1113,40,single,1,,0,2024-01-02T10:00:00Z,,1,blank,single,none,1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1114,63,married,0,,0,2024-01-02T10:00:00Z,63,0,none,married,none,0,none,,not_issued,2024/01/02 18:00+08:00,none
+1115,40,,-2,29807.0,0,2024-01-02T10:00:00Z,,1,blank,NULL,refused,-2,none,29807,none,2024/01/02 18:00+08:00,none
+1116,41,,2,,0,,41,0,none,??,refused,2,none,,not_issued,not-a-date,invalid_corrupted
+1117,-1,,0,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,0,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1118,40,,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,refused,-1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1120,35,,-2,42448.0,0,2024-01-02T10:00:00Z,35,0,none,??,refused,-2,none,42448,none,2024/01/02 18:00+08:00,none
+1121,40,,1,30947.0,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,refused,1,none,30947,none,01/02/2024,none
+1122,-1,,2,48909.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,2,none,48909,none,2024/01/02 18:00+08:00,none
+1123,40,,0,,1,,unknown,1,illegible,NULL,refused,0,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1124,40,,1,,1,,,1,blank,NULL,refused,1,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1125,-1,married,2,25098.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,2,none,25098,none,2024-01-02T10:00:00Z,none
+1126,40,,1,,0,,,1,blank,??,refused,1,none,,not_issued,not-a-date,invalid_corrupted
+1127,-1,,2,21757.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,2,none,21757,none,2024-01-02T10:00:00Z,none
+1128,40,single,,,1,2024-01-02T10:00:00Z,,1,blank,single,none,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1129,40,divorced,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,none,2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1130,40,divorced,,,0,2024-01-02T10:00:00Z,,1,blank,divorced,none,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1131,40,married,,,1,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1132,-1,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1133,40,,-1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,??,refused,-1,none,,not_issued,01/02/2024,none
+1134,-1,single,2,,0,,-1,1,legacy_default,single,none,2,none,,not_issued,not-a-date,invalid_corrupted
+1135,-1,married,1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1137,40,,0,,0,,unknown,1,illegible,NULL,refused,0,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1138,-1,,1,6989.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,1,none,6989,none,2024/01/02 18:00+08:00,none
+1139,40,divorced,-2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,none,-2,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1140,57,,,,0,2024-01-02T10:00:00Z,57,0,none,NULL,refused,late,legacy_overdue_unknown_month,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1141,-1,,0,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,0,none,,not_issued,2024-01-02T10:00:00Z,none
+1142,61,divorced,1,,0,2024-01-01T16:00:00Z,61,0,none,divorced,none,1,none,,not_issued,01/02/2024,none
+1143,40,divorced,,27230.0,1,2024-01-01T16:00:00Z,unknown,1,illegible,divorced,none,late,legacy_overdue_unknown_month,27230,none,01/02/2024,none
+1144,40,,2,17860.0,0,,unknown,1,illegible,NULL,refused,2,none,17860,none,not-a-date,invalid_corrupted
+1145,40,single,1,4934.0,0,,unknown,1,illegible,single,none,1,none,4934,none,not-a-date,invalid_corrupted
+1146,40,single,1,,0,,unknown,1,illegible,single,none,1,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1147,40,,1,,0,2024-01-01T16:00:00Z,unknown,1,illegible,NULL,refused,1,none,n/a,sync_failed,01/02/2024,none
+1148,51,,2,,0,2024-01-02T10:00:00Z,51,0,none,NULL,refused,2,none,,not_issued,2024-01-02T10:00:00Z,none
+1149,40,divorced,,26758.0,1,2024-01-02T10:00:00Z,,1,blank,divorced,none,late,legacy_overdue_unknown_month,26758,none,2024-01-02T10:00:00Z,none
+1150,40,,-2,6369.0,0,,unknown,1,illegible,??,refused,-2,none,6369,none,not-a-date,invalid_corrupted
+1151,40,,1,,0,,unknown,1,illegible,NULL,refused,1,none,,not_issued,not-a-date,invalid_corrupted
+1152,62,,2,,0,2024-01-02T10:00:00Z,62,0,none,??,refused,2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1154,40,divorced,-1,,0,2024-01-01T16:00:00Z,,1,blank,divorced,none,-1,none,n/a,sync_failed,01/02/2024,none
+1155,62,single,0,15962.0,0,2024-01-02T10:00:00Z,62,0,none,single,none,0,none,15962,none,2024-01-02T10:00:00Z,none
+1156,-1,,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,-1,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1157,-1,married,2,16426.0,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,2,none,16426,none,2024-01-02T10:00:00Z,none
+1158,29,divorced,-1,,0,2024-01-01T16:00:00Z,29,0,none,divorced,none,-1,none,n/a,sync_failed,01/02/2024,none
+1159,37,married,,,1,2024-01-02T10:00:00Z,37,0,none,married,none,late,legacy_overdue_unknown_month,,not_issued,2024-01-02T10:00:00Z,none
+1160,40,divorced,2,38906.0,1,2024-01-01T16:00:00Z,,1,blank,divorced,none,2,none,38906,none,01/02/2024,none
+1161,60,,0,,0,2024-01-02T10:00:00Z,60,0,none,NULL,refused,0,none,,not_issued,2024-01-02T10:00:00Z,none
+1162,40,,,,0,2024-01-02T10:00:00Z,,1,blank,??,refused,late,legacy_overdue_unknown_month,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1163,40,,-1,4304.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,NULL,refused,-1,none,4304,none,2024/01/02 18:00+08:00,none
+1164,40,,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,refused,2,none,n/a,sync_failed,2024-01-02T10:00:00Z,none
+1165,-1,,1,,0,,-1,1,legacy_default,??,refused,1,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1166,40,single,0,,0,2024-01-02T10:00:00Z,,1,blank,single,none,0,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1167,40,single,-2,5594.0,0,2024-01-02T10:00:00Z,,1,blank,single,none,-2,none,5594,none,2024-01-02T10:00:00Z,none
+1168,-1,,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,NULL,refused,-2,none,,not_issued,2024-01-02T10:00:00Z,none
+1169,40,,,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,refused,late,legacy_overdue_unknown_month,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1171,40,single,0,37624.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,0,none,37624,none,2024-01-02T10:00:00Z,none
+1172,40,single,-1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,-1,none,,not_issued,2024/01/02 18:00+08:00,none
+1173,43,married,-1,,0,2024-01-02T10:00:00Z,43,0,none,married,none,-1,none,,not_issued,2024-01-02T10:00:00Z,none
+1174,30,single,,34765.0,0,,30,0,none,single,none,late,legacy_overdue_unknown_month,34765,none,not-a-date,invalid_corrupted
+1175,40,married,0,,0,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,0,none,,not_issued,2024-01-02T10:00:00Z,none
+1176,-1,married,2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,2,none,,not_issued,2024/01/02 18:00+08:00,none
+1177,40,,2,,1,2024-01-01T16:00:00Z,,1,blank,??,refused,2,none,n/a,sync_failed,01/02/2024,none
+1178,53,divorced,1,,0,2024-01-02T10:00:00Z,53,0,none,divorced,none,1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1179,-1,,2,3590.0,1,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,2,none,3590,none,2024/01/02 18:00+08:00,none
+1180,-1,divorced,0,21503.0,0,,-1,1,legacy_default,divorced,none,0,none,21503,none,not-a-date,invalid_corrupted
+1181,-1,married,1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,married,none,1,none,,not_issued,2024/01/02 18:00+08:00,none
+1182,40,single,1,,1,2024-01-02T10:00:00Z,,1,blank,single,none,1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1183,40,,1,,0,2024-01-02T10:00:00Z,,1,blank,NULL,refused,1,none,,not_issued,2024/01/02 18:00+08:00,none
+1184,40,single,0,,0,2024-01-02T10:00:00Z,,1,blank,single,none,0,none,,not_issued,2024/01/02 18:00+08:00,none
+1185,40,single,-1,,0,2024-01-02T10:00:00Z,,1,blank,single,none,-1,none,,not_issued,2024-01-02T10:00:00Z,none
+1186,40,divorced,-1,21827.0,0,2024-01-02T10:00:00Z,unknown,1,illegible,divorced,none,-1,none,21827,none,2024-01-02T10:00:00Z,none
+1187,-1,divorced,0,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,divorced,none,0,none,,not_issued,01/02/2024,none
+1188,-1,divorced,-1,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-1,none,,not_issued,2024-01-02T10:00:00Z,none
+1189,40,,2,,0,2024-01-02T10:00:00Z,,1,blank,??,refused,2,none,,not_issued,2024/01/02 18:00+08:00,none
+1190,40,married,1,,1,2024-01-02T10:00:00Z,unknown,1,illegible,married,none,1,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1191,38,divorced,2,,1,,38,0,none,divorced,none,2,none,n/a,sync_failed,not-a-date,invalid_corrupted
+1192,23,divorced,0,,0,,23,0,none,divorced,none,0,none,,not_issued,not-a-date,invalid_corrupted
+1193,50,,2,42718.0,0,,50,0,none,??,refused,2,none,42718,none,not-a-date,invalid_corrupted
+1194,-1,single,1,,0,2024-01-01T16:00:00Z,-1,1,legacy_default,single,none,1,none,n/a,sync_failed,01/02/2024,none
+1195,-1,,1,,1,2024-01-02T10:00:00Z,-1,1,legacy_default,??,refused,1,none,,not_issued,2024/01/02 18:00+08:00,none
+1196,40,,1,,0,2024-01-02T10:00:00Z,unknown,1,illegible,??,refused,1,none,,not_issued,2024/01/02 18:00+08:00,none
+1197,40,single,2,,0,2024-01-02T10:00:00Z,unknown,1,illegible,single,none,2,none,n/a,sync_failed,2024/01/02 18:00+08:00,none
+1198,-1,divorced,-2,,0,2024-01-02T10:00:00Z,-1,1,legacy_default,divorced,none,-2,none,,not_issued,2024/01/02 18:00+08:00,none
+1199,40,married,2,46454.0,0,,,1,blank,married,none,2,none,46454,none,not-a-date,invalid_corrupted

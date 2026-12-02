@@ -1,459 +1,275 @@
+# -*- coding: utf-8 -*-
+"""
+信用資料清洗腳本
+輸入：credit-dirty.csv
+輸出：credit-clean.csv、credit-quarantine.csv、transformation_summary.json
 
-import pandas as pd
+執行：
+python clean_credit_data.py
+"""
+
+import random
 import json
-from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-# =============================================
-# 1. 讀取原始資料
-# =============================================
+import numpy as np
+import pandas as pd
 
-df = pd.read_csv(
-    "credit-dirty.csv",
-    dtype="string",
-    keep_default_na=False
-)
+# 固定隨機種子，確保重跑結果一致
+RANDOM_SEED = 42
+random.seed(RANDOM_SEED)
+np.random.seed(RANDOM_SEED)
 
-original_rows = len(df)
-original_columns = df.columns.tolist()
+INPUT_FILE = Path("credit-dirty.csv")
+OUTPUT_FILE = Path("credit-clean.csv")
+QUARANTINE_FILE = Path("credit-quarantine.csv")
+SUMMARY_FILE = Path("transformation_summary.json")
 
-print("原始資料筆數：", original_rows)
-
-
-# =============================================
-# 2. 移除完全重複的資料
-# =============================================
-
-df["_source_row"] = range(2, len(df) + 2)
-
-duplicate_mask = df.duplicated(
-    subset=original_columns,
-    keep="first"
-)
-
-duplicate_data = df.loc[duplicate_mask].copy()
-duplicate_data["quarantine_reason"] = "exact_duplicate_export"
-
-df_work = df.loc[~duplicate_mask].copy()
-
-print("完全重複資料：", len(duplicate_data))
-print("移除重複後：", len(df_work))
-
-
-# =============================================
-# 3. 隔離缺少 ID 的資料
-# =============================================
-
-missing_id_mask = df_work["ID"].str.strip() == ""
-
-missing_id_data = df_work.loc[missing_id_mask].copy()
-missing_id_data["quarantine_reason"] = "blank_application_id"
-
-df_clean = df_work.loc[~missing_id_mask].copy()
-
-print("缺少 ID 的資料：", len(missing_id_data))
-print("目前正式資料筆數：", len(df_clean))
-
-
-# =============================================
-# 4. 合併隔離資料
-# =============================================
-
-df_quarantine = pd.concat(
-    [duplicate_data, missing_id_data],
-    ignore_index=True
-)
-
-# 整理隔離資料欄位
-df_quarantine = df_quarantine[
-    ["_source_row"] + original_columns + ["quarantine_reason"]
+REQUIRED_COLUMNS = [
+    "ID", "AGE", "MARITAL_STATUS", "PAY_0",
+    "BILL_AMT1", "default", "signup_at",
+    "LEAK_FUTURE_DEFAULT"
 ]
 
-df_quarantine = df_quarantine.rename(
-    columns={"_source_row": "source_row"}
-)
+MISSING_TOKENS = {"", "null", "n/a", "na", "unknown", "??"}
 
-df_clean = df_clean.drop(columns=["_source_row"])
 
+def is_missing_token(series):
+    """依 QA 指定的缺值標記判斷缺值。"""
+    text = series.astype("string").str.strip()
+    return text.isna() | text.str.lower().isin(MISSING_TOKENS)
 
-# =============================================
-# 5. 移除資料洩漏欄位
-# =============================================
 
-if "LEAK_FUTURE_DEFAULT" in df_clean.columns:
-    df_clean = df_clean.drop(
-        columns=["LEAK_FUTURE_DEFAULT"]
-    )
-
-print("已移除 LEAK_FUTURE_DEFAULT")
-
-
-# =============================================
-# 6. AGE 年齡清洗
-# =============================================
-
-# 保留原始年齡
-df_clean["AGE_original"] = df_clean["AGE"]
-
-age_raw = df_clean["AGE"].str.strip()
-age_numeric = pd.to_numeric(age_raw, errors="coerce")
-
-# 判斷年齡缺失原因
-age_reason = pd.Series(
-    "none",
-    index=df_clean.index,
-    dtype="string"
-)
-
-age_reason.loc[age_raw == "-1"] = "legacy_default"
-age_reason.loc[age_raw.str.lower() == "unknown"] = "illegible"
-age_reason.loc[age_raw == ""] = "blank"
-
-# 年齡必須介於 18 到 100 歲
-invalid_age = (
-    age_numeric.notna()
-    & ~age_numeric.between(18, 100)
-    & (age_raw != "-1")
-)
-
-age_reason.loc[invalid_age] = "out_of_range"
-
-# 無法轉換成數字，且不是已知缺失代碼
-invalid_text_age = (
-    age_numeric.isna()
-    & ~age_raw.isin(["-1", "unknown", ""])
-)
-
-age_reason.loc[invalid_text_age] = "invalid_numeric"
-
-# 建立缺失旗標
-df_clean["AGE_missing"] = (
-    age_reason != "none"
-).astype(int)
-
-# 保留缺失原因
-df_clean["AGE_missing_reason"] = age_reason
-
-# 只有有效年齡可以參與中位數計算
-valid_age = age_numeric.where(age_reason == "none")
-
-age_median = valid_age.median()
-
-if pd.isna(age_median):
-    raise ValueError("AGE 沒有任何有效年齡，無法計算中位數")
-
-# 使用有效年齡中位數填補
-df_clean["AGE"] = valid_age.fillna(age_median).astype("Int64")
-
-print("AGE 有效年齡中位數：", age_median)
-print("AGE 缺失筆數：", int((age_reason != "none").sum()))
-
-
-# =============================================
-# 7. MARITAL_STATUS 婚姻狀態清洗
-# =============================================
-
-df_clean["MARITAL_STATUS_original"] = df_clean["MARITAL_STATUS"]
-
-marital_raw = df_clean["MARITAL_STATUS"].str.strip().str.lower()
-
-# ?? 與 NULL 都代表拒絕回答
-marital_map = {
-    "single": "single",
-    "married": "married",
-    "divorced": "divorced",
-    "??": "refused",
-    "null": "refused",
-    "": "missing"
-}
-
-df_clean["MARITAL_STATUS"] = marital_raw.map(
-    marital_map
-).fillna("other")
-
-# 此欄位依法不得作為授信決策特徵
-# 保留資料供稽核，不代表允許模型使用
-
-
-# =============================================
-# 8. PAY_0 繳款紀錄清洗
-# =============================================
-
-df_clean["PAY_0_original"] = df_clean["PAY_0"]
-
-# 保留原始代碼，不強行轉換 late
-df_clean["PAY_0"] = df_clean["PAY_0"].str.strip()
-
-# -2：當期無應繳款
-# -1：全額繳清
-# late：舊系統逾期標籤，沒有逾期月份資訊
-
-
-# =============================================
-# 9. BILL_AMT1 帳單金額清洗
-# =============================================
-
-df_clean["BILL_AMT1_original"] = df_clean["BILL_AMT1"]
-
-bill_raw = df_clean["BILL_AMT1"].str.strip().str.lower()
-
-bill_reason = pd.Series(
-    "none",
-    index=df_clean.index,
-    dtype="string"
-)
-
-bill_reason.loc[bill_raw == ""] = "not_issued"
-bill_reason.loc[bill_raw == "n/a"] = "sync_failed"
-
-bill_numeric = pd.to_numeric(
-    bill_raw,
-    errors="coerce"
-)
-
-invalid_bill = (
-    bill_numeric.isna()
-    & ~bill_raw.isin(["", "n/a"])
-)
-
-bill_reason.loc[invalid_bill] = "invalid_numeric"
-
-# 保留數值；缺失維持空值，不填成 0
-df_clean["BILL_AMT1"] = bill_numeric
-
-df_clean["BILL_AMT1_missing_reason"] = bill_reason
-
-
-# =============================================
-# 10. signup_at 日期時間清洗
-# =============================================
-
-df_clean["signup_at_original"] = df_clean["signup_at"]
-
-def parse_signup(value):
-
-    value = str(value).strip()
-
-    if value == "":
-        return "", "blank"
-
-    try:
-        # 分行申請：台北時間，包含 +08:00
-        if "/" in value and "+" in value:
-            dt = datetime.strptime(
-                value,
-                "%Y/%m/%d %H:%M%z"
-            )
-
-        # 舊系統：MM/DD/YYYY，台北時間
-        elif "/" in value:
-            dt = datetime.strptime(
-                value,
-                "%m/%d/%Y"
-            )
-
-            taipei_timezone = timezone(timedelta(hours=8))
-            dt = dt.replace(tzinfo=taipei_timezone)
-
-        # 網路申請：ISO-8601 UTC
-        else:
-            dt = pd.to_datetime(
-                value,
-                utc=True,
-                errors="raise"
-            ).to_pydatetime()
-
-        # 全部轉換為 UTC
-        dt = dt.astimezone(timezone.utc)
-
-        return dt.isoformat().replace("+00:00", "Z"), "none"
-
-    except (ValueError, TypeError):
-        return "", "invalid_corrupted"
-
-
-signup_results = df_clean["signup_at"].apply(parse_signup)
-
-df_clean["signup_at"] = signup_results.apply(
-    lambda result: result[0]
-)
-
-df_clean["signup_at_missing_reason"] = signup_results.apply(
-    lambda result: result[1]
-)
-
-
-# =============================================
-# 11. default 預測目標檢查
-# =============================================
-
-df_clean["default"] = pd.to_numeric(
-    df_clean["default"],
-    errors="coerce"
-)
-
-if df_clean["default"].isna().any():
-    raise ValueError("default 存在無法辨識的數值")
-
-if not df_clean["default"].isin([0, 1]).all():
-    raise ValueError("default 必須只有 0 或 1")
-
-df_clean["default"] = df_clean["default"].astype(int)
-
-
-# =============================================
-# 12. 資料品質檢查
-# =============================================
-
-required_columns = ["ID", "PAY_0", "default"]
-
-for column in required_columns:
-    if column not in df_clean.columns:
-        raise ValueError(f"缺少必要欄位：{column}")
-
-if df_clean["ID"].duplicated().any():
-    raise ValueError("清洗後仍有重複 ID")
-
-if df_clean["ID"].str.strip().eq("").any():
-    raise ValueError("清洗後仍有空白 ID")
-
-if "LEAK_FUTURE_DEFAULT" in df_clean.columns:
-    raise ValueError("資料洩漏欄位尚未移除")
-
-# 確認資料筆數可以對帳
-assert (
-    original_rows
-    == len(df_clean) + len(df_quarantine)
-)
-
-
-# =============================================
-# 13. 計算清洗後缺失率
-# =============================================
-
-missing_summary = {}
-
-for column in df_clean.columns:
-
-    missing_count = int(
-        df_clean[column].isna().sum()
-    )
-
-    # 字串欄位的空字串也視為缺失
-    if pd.api.types.is_string_dtype(df_clean[column]):
-        missing_count += int(
-            (df_clean[column].str.strip() == "").sum()
+def main():
+    if not INPUT_FILE.exists():
+        raise FileNotFoundError(
+            f"找不到 {INPUT_FILE}。請將原始資料放在本程式同一個資料夾。"
         )
 
-    missing_summary[column] = {
-        "missing_count": missing_count,
-        "missing_rate": round(
-            missing_count / len(df_clean),
-            4
+    # 全部先以字串讀取，避免 pandas 自動改寫原始值
+    raw = pd.read_csv(INPUT_FILE, dtype=str, keep_default_na=False)
+    rows_in = len(raw)
+
+    missing_columns = [c for c in REQUIRED_COLUMNS if c not in raw.columns]
+    if missing_columns:
+        raise ValueError(f"原始資料缺少必要欄位：{missing_columns}")
+
+    raw["_source_row"] = np.arange(2, rows_in + 2)
+
+    # 1. 完全相同的原始資料只保留一筆；重複列放入隔離檔
+    original_columns = REQUIRED_COLUMNS
+    duplicate_mask = raw.duplicated(subset=original_columns, keep="first")
+    duplicate_rows = raw.loc[duplicate_mask].copy()
+    duplicate_rows["quarantine_reason"] = "exact_duplicate_export"
+
+    work = raw.loc[~duplicate_mask].copy()
+
+    # 2. 缺少 ID 的真實申請紀錄隔離，不自行編號
+    blank_id_mask = is_missing_token(work["ID"])
+    blank_id_rows = work.loc[blank_id_mask].copy()
+    blank_id_rows["quarantine_reason"] = "blank_application_id"
+
+    quarantine = pd.concat(
+        [duplicate_rows, blank_id_rows], ignore_index=True
+    )
+    quarantine = quarantine.rename(columns={"_source_row": "source_row"})
+
+    clean = work.loc[~blank_id_mask].copy()
+    clean = clean.drop(columns=["_source_row"])
+
+    rows_out = len(clean)
+    if rows_in != rows_out + len(quarantine):
+        raise AssertionError("資料筆數無法對帳，請檢查重複列與隔離列。")
+
+    # 3. AGE：保留原始值、缺失旗標與原因；以有效年齡中位數補值
+    clean["AGE_original"] = clean["AGE"]
+    age_raw = clean["AGE"].astype("string").str.strip()
+    age_num = pd.to_numeric(age_raw, errors="coerce")
+
+    age_reason = pd.Series("none", index=clean.index, dtype="string")
+    age_reason.loc[age_raw.eq("-1")] = "legacy_default"
+    age_reason.loc[age_raw.str.lower().eq("unknown")] = "illegible"
+    age_reason.loc[age_raw.eq("")] = "blank"
+
+    invalid_age = (
+        age_num.notna()
+        & ~age_num.between(18, 100)
+        & age_raw.ne("-1")
+    )
+    age_reason.loc[invalid_age] = "out_of_range"
+    other_invalid = age_num.isna() & ~age_raw.isin(["-1", "unknown", ""])
+    age_reason.loc[other_invalid] = "invalid_numeric"
+
+    age_missing = age_reason.ne("none")
+    valid_ages = age_num.loc[~age_missing]
+    if valid_ages.empty:
+        raise ValueError("AGE 沒有可用的有效年齡，無法計算中位數。")
+    age_median = float(valid_ages.median())
+
+    clean["AGE_missing"] = age_missing.astype(int)
+    clean["AGE_missing_reason"] = age_reason
+    clean["AGE"] = age_num.fillna(age_median).round().astype("Int64")
+
+    # 4. MARITAL_STATUS：允許值只保留 single/married/divorced。
+    # ?? 與 NULL 代表拒答，法律上不可用於信用決策，因此正式欄位設為缺值；
+    # 原始內容保留在 MARITAL_STATUS_original 以供追溯。
+    clean["MARITAL_STATUS_original"] = clean["MARITAL_STATUS"]
+    marital = clean["MARITAL_STATUS"].astype("string").str.strip().str.lower()
+    allowed_marital = {"single", "married", "divorced"}
+    marital_reason = pd.Series("none", index=clean.index, dtype="string")
+    refused_mask = marital.isin(["??", "null", ""])
+    marital_reason.loc[refused_mask] = "refused"
+    invalid_marital = ~marital.isin(allowed_marital) & ~refused_mask
+    marital_reason.loc[invalid_marital] = "invalid_category"
+
+    clean["MARITAL_STATUS_missing_reason"] = marital_reason
+    clean["MARITAL_STATUS"] = marital.where(
+        marital.isin(allowed_marital), pd.NA
+    )
+
+    # 5. PAY_0：轉成數值；late 無法得知逾期月數，不臆測，設為缺值
+    clean["PAY_0_original"] = clean["PAY_0"]
+    pay_raw = clean["PAY_0"].astype("string").str.strip()
+    pay_num = pd.to_numeric(pay_raw, errors="coerce")
+    pay_reason = pd.Series("none", index=clean.index, dtype="string")
+    pay_reason.loc[pay_raw.eq("")] = "blank"
+    pay_reason.loc[pay_raw.str.lower().eq("late")] = "legacy_overdue_unknown_month"
+    other_pay_invalid = pay_num.isna() & ~pay_raw.str.lower().isin(["", "late"])
+    pay_reason.loc[other_pay_invalid] = "invalid_non_numeric"
+    clean["PAY_0_missing_reason"] = pay_reason
+    clean["PAY_0"] = pay_num.astype("Int64")
+
+    # 6. BILL_AMT1：空白=未出帳；n/a=同步失敗；不以 0 補值
+    clean["BILL_AMT1_original"] = clean["BILL_AMT1"]
+    bill_raw = clean["BILL_AMT1"].astype("string").str.strip()
+    bill_num = pd.to_numeric(bill_raw, errors="coerce")
+    bill_reason = pd.Series("none", index=clean.index, dtype="string")
+    bill_reason.loc[bill_raw.eq("")] = "not_issued"
+    bill_reason.loc[bill_raw.str.lower().isin(["n/a", "na", "null"])] = "sync_failed"
+    invalid_bill = bill_num.isna() & bill_reason.eq("none")
+    bill_reason.loc[invalid_bill] = "invalid_numeric"
+    clean["BILL_AMT1_missing_reason"] = bill_reason
+    clean["BILL_AMT1"] = bill_num
+
+    # 7. signup_at：統一轉成 UTC ISO-8601；舊格式日期視為台北時間
+    clean["signup_at_original"] = clean["signup_at"]
+    signup_raw = clean["signup_at"].astype("string").str.strip()
+    signup_parsed = pd.Series(pd.NaT, index=clean.index, dtype="datetime64[ns, UTC]")
+
+    branch_mask = signup_raw.str.match(
+        r"^\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2}\+08:00$", na=False
+    )
+    if branch_mask.any():
+        branch_dt = pd.to_datetime(
+            signup_raw.loc[branch_mask],
+            format="%Y/%m/%d %H:%M%z",
+            errors="coerce",
+            utc=True
         )
+        signup_parsed.loc[branch_mask] = branch_dt
+
+    legacy_mask = signup_raw.str.match(r"^\d{2}/\d{2}/\d{4}$", na=False)
+    if legacy_mask.any():
+        legacy_dt = pd.to_datetime(
+            signup_raw.loc[legacy_mask],
+            format="%m/%d/%Y",
+            errors="coerce"
+        ).dt.tz_localize("Asia/Taipei").dt.tz_convert("UTC")
+        signup_parsed.loc[legacy_mask] = legacy_dt
+
+    iso_mask = signup_raw.str.contains("T", na=False) & ~branch_mask
+    if iso_mask.any():
+        iso_dt = pd.to_datetime(
+            signup_raw.loc[iso_mask], errors="coerce", utc=True
+        )
+        signup_parsed.loc[iso_mask] = iso_dt
+
+    signup_reason = pd.Series("none", index=clean.index, dtype="string")
+    signup_reason.loc[signup_parsed.isna()] = "invalid_corrupted"
+    clean["signup_at_missing_reason"] = signup_reason
+    clean["signup_at"] = signup_parsed.map(
+        lambda x: x.isoformat().replace("+00:00", "Z") if pd.notna(x) else ""
+    )
+
+    # 8. default：目標欄位，保留原始 0/1，不補值、不改動
+    default_raw = clean["default"].astype("string").str.strip()
+    if not default_raw.isin(["0", "1"]).all():
+        raise ValueError("default 出現非 0/1 或缺值；依業務規則不得自行補值。")
+    clean["default"] = default_raw.astype("int64")
+
+    # 9. 移除未來資訊欄位，避免資料洩漏
+    clean = clean.drop(columns=["LEAK_FUTURE_DEFAULT"])
+
+    # 10. QA 指定缺漏率：只看 ID、PAY_0、default。
+    # 任一指定欄位出現空白、NULL、n/a、na、unknown、?? 即算該列缺值。
+    qa_columns = ["ID", "PAY_0", "default"]
+    row_missing = pd.Series(False, index=clean.index)
+    for col in qa_columns:
+        row_missing |= is_missing_token(clean[col])
+    qa_missing_rows = int(row_missing.sum())
+    qa_missing_rate = qa_missing_rows / rows_out if rows_out else 0.0
+
+    # 基本品質檢查
+    if clean["ID"].duplicated().any():
+        raise AssertionError("清洗後 ID 仍有重複值。")
+    if clean["ID"].map(lambda x: str(x).strip()).eq("").any():
+        raise AssertionError("清洗後仍有空白 ID。")
+    if clean["PAY_0"].notna().any() and not pd.api.types.is_numeric_dtype(clean["PAY_0"]):
+        raise AssertionError("PAY_0 未成功轉成數值型別。")
+    if not clean["default"].isin([0, 1]).all():
+        raise AssertionError("default 出現非 0/1 值。")
+    if "LEAK_FUTURE_DEFAULT" in clean.columns:
+        raise AssertionError("未來資訊欄位未移除。")
+
+    clean.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
+    quarantine.to_csv(QUARANTINE_FILE, index=False, encoding="utf-8-sig")
+
+    summary = {
+        "random_seed": RANDOM_SEED,
+        "rows_in": rows_in,
+        "rows_out_clean": rows_out,
+        "rows_quarantined": len(quarantine),
+        "quarantine_reasons": {
+            "exact_duplicate_export": int(len(duplicate_rows)),
+            "blank_application_id": int(len(blank_id_rows))
+        },
+        "age_median_used": age_median,
+        "marital_status_allowed_values": sorted(allowed_marital),
+        "marital_status_missing_reasons": {
+            str(k): int(v) for k, v in clean["MARITAL_STATUS_missing_reason"].value_counts().items()
+        },
+        "pay_0_missing_reasons": {
+            str(k): int(v) for k, v in clean["PAY_0_missing_reason"].value_counts().items()
+        },
+        "qa_missing_rate": {
+            "columns": qa_columns,
+            "missing_rows": qa_missing_rows,
+            "output_rows": rows_out,
+            "rate": round(qa_missing_rate, 6),
+            "pass": qa_missing_rate < 0.20,
+            "missing_tokens": ["", "NULL", "n/a", "na", "unknown", "??"]
+        },
+        "removed_columns": ["LEAK_FUTURE_DEFAULT"]
     }
 
-
-# =============================================
-# 14. 輸出清洗後資料
-# =============================================
-
-df_clean.to_csv(
-    "credit-clean.csv",
-    index=False,
-    encoding="utf-8-sig"
-)
-
-df_quarantine.to_csv(
-    "credit-quarantine.csv",
-    index=False,
-    encoding="utf-8-sig"
-)
-
-
-# =============================================
-# 15. 輸出清洗統計報告
-# =============================================
-
-summary = {
-    "rows_in": original_rows,
-    "rows_out_clean": len(df_clean),
-    "rows_quarantined": len(df_quarantine),
-
-    "quarantine_reasons": {
-        "exact_duplicate_export": len(duplicate_data),
-        "blank_application_id": len(missing_id_data)
-    },
-
-    "age_median_used": float(age_median),
-    "age_missing_reasons": {
-        str(key): int(value)
-        for key, value in age_reason.value_counts().items()
-    },
-
-    "marital_status_distribution": {
-        str(key): int(value)
-        for key, value in df_clean["MARITAL_STATUS"].value_counts().items()
-    },
-
-    "bill_missing_reasons": {
-        str(key): int(value)
-        for key, value in bill_reason.value_counts().items()
-    },
-
-    "signup_missing_reasons": {
-        str(key): int(value)
-        for key, value in df_clean["signup_at_missing_reason"].value_counts().items()
-    },
-
-    "removed_columns": ["LEAK_FUTURE_DEFAULT"],
-
-    "excluded_from_credit_model_features": [
-        "ID",
-        "MARITAL_STATUS",
-        "default"
-    ],
-
-    "missing_rate_calculation": (
-        "missing_count / rows_out_clean; "
-        "includes null values and empty strings"
-    ),
-
-    "missing_summary": missing_summary
-}
-
-with open(
-    "transformation_summary.json",
-    "w",
-    encoding="utf-8"
-) as file:
-
-    json.dump(
-        summary,
-        file,
-        ensure_ascii=False,
-        indent=4
+    SUMMARY_FILE.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2),
+        encoding="utf-8"
     )
 
+    print("========== 清洗完成 ==========")
+    print(f"random seed：{RANDOM_SEED}")
+    print(f"處理前總列數：{rows_in}")
+    print(f"處理後總列數：{rows_out}")
+    print(f"隔離總列數：{len(quarantine)}")
+    print(f"完全重複資料：{len(duplicate_rows)}")
+    print(f"缺少 ID 資料：{len(blank_id_rows)}")
+    print(f"AGE 中位數：{age_median}")
+    print(f"QA 缺值列數（ID/PAY_0/default）：{qa_missing_rows}")
+    print(f"QA missing_rate：{qa_missing_rate:.2%}")
+    print(f"QA 門檻是否通過（<20%）：{'是' if qa_missing_rate < 0.20 else '否'}")
+    print(f"已輸出：{OUTPUT_FILE}、{QUARANTINE_FILE}、{SUMMARY_FILE}")
 
-# =============================================
-# 16. 顯示最終結果
-# =============================================
 
-print("\n========== 清洗完成 ==========")
-
-print("原始資料：", original_rows)
-print("完全重複資料：", len(duplicate_data))
-print("缺少 ID 資料：", len(missing_id_data))
-print("正式清洗資料：", len(df_clean))
-print("隔離資料：", len(df_quarantine))
-
-print("\n清洗後欄位：")
-print(df_clean.columns.tolist())
-
-print("\n前三筆清洗後資料：")
-print(df_clean.head(3))
-
-print("\n已輸出：")
-print("1. credit-clean.csv")
-print("2. credit-quarantine.csv")
-print("3. transformation_summary.json")
+if __name__ == "__main__":
+    main()
